@@ -1,0 +1,12 @@
+HTTP/1.1 200 
+Content-Disposition: attachment; filename="report-2026-10.xlsx"
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Content-Length: 4321
+Date: Fri, 27 Nov 2026 11:38:22 GMT
+

@@ -1,0 +1,12 @@
+# Merge into application.yml when you want real emails (Mailtrap for testing).
+spring:
+  mail:
+    host: sandbox.smtp.mailtrap.io     # Gmail: smtp.gmail.com
+    port: 2525                         # Gmail: 587
+    username: ${MAIL_USER}
+    password: ${MAIL_PASS}             # Gmail needs an App Password
+app:
+  mail:
+    enabled: true
+  alerts:
+    cron: "0 * * * * *"                # every minute while testing; change back to "0 0 8 * * *"

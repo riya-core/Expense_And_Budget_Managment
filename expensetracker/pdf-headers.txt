@@ -1,0 +1,12 @@
+HTTP/1.1 200 
+Content-Disposition: attachment; filename="report-2026-10.pdf"
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Type: application/pdf
+Content-Length: 1577
+Date: Fri, 27 Nov 2026 11:37:55 GMT
+
