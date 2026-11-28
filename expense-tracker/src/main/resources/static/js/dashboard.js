@@ -83,7 +83,13 @@
         { id: 4, categoryName: "Bills & Utilities", limitAmount: 4000, spent: 2340, percentUsed: 58, status: "OK" }
       ];
     }
-    if (path.startsWith("/api/transactions")) {
+    if (path.startsWith("/api/transactions")) {      if (query.get("from") === query.get("to") && query.get("from") !== TODAY) {   // another day picked in the calendar
+        const dayNum = Number(query.get("from").slice(8, 10));
+        const withData = [1, 2, 4, 5, 6, 7, 9, 10, 12, 13, 14, 16, 17, 19, 21, 22, 23, 24, 25, 26, 28, 29];
+        if (withData.indexOf(dayNum) === -1) return { content: [] };
+        return { content: [{ id: 900 + dayNum, categoryName: "Food & Dining", type: "EXPENSE", amount: 100 + dayNum * 12,
+                             description: "Sample expense", date: query.get("from"), createdAt: query.get("from") + "T12:00:00" }] };
+      }
       if (query.get("from") === query.get("to")) {          // the "today" request
         return {
           content: [
@@ -188,12 +194,17 @@
     });
   }
 
-  // ---------- 3. today list ----------
-  async function loadToday() {
-    $("today-title").textContent = "Today · " +
-      now.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    // ---------- 3. day list (today by default, or the day picked in the calendar) ----------
+  async function loadToday(dateKey) {
+    dateKey = dateKey || TODAY;
+    const isToday = dateKey === TODAY;
+    const parts = dateKey.split("-");
+    const picked = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    $("today-title").textContent = isToday
+      ? "Today · " + picked.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+      : picked.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 
-    const page = await get("/api/transactions?from=" + TODAY + "&to=" + TODAY + "&size=20&sort=date,desc");
+    const page = await get("/api/transactions?from=" + dateKey + "&to=" + dateKey + "&size=20&sort=date,desc");
     const items = (page && page.content) || [];
     const spent = items
       .filter(function (t) { return t.type === "EXPENSE"; })
@@ -205,10 +216,10 @@
     const list = $("today-list");
     list.innerHTML = "";
     if (items.length === 0) {
-      list.appendChild(el("li", "today-empty", "Nothing spent today."));
+      list.appendChild(el("li", "today-empty", isToday ? "Nothing spent today." : "No transactions on this day."));
       return;
     }
-    items.slice(0, 4).forEach(function (t) {
+    items.slice(0, 5).forEach(function (t) {
       const li = el("li", "today-item");
       li.appendChild(el("span", "tx-chip", (t.categoryName || "?").charAt(0).toUpperCase()));
 
@@ -224,14 +235,15 @@
     });
   }
 
-  // ---------- 4. calendar ----------
+  // ---------- 4. calendar (click a day to see its transactions) ----------
   let calY = NY;
   let calM = NM;
+  let selectedKey = TODAY;                                 // the day shown in the list on the right
 
   async function loadCalendar() {
     const last = new Date(calY, calM, 0).getDate();
     const page = await get("/api/transactions?from=" + iso(calY, calM, 1) + "&to=" + iso(calY, calM, last) +
-      "&size=500&sort=date,asc");
+      "&size=100&sort=date,asc");
     const items = (page && page.content) || [];
 
     const marks = {};                                        // "2026-10-14" -> {exp:true, inc:false}
@@ -255,16 +267,31 @@
 
     for (let day = 1; day <= last; day++) {
       const key = iso(calY, calM, day);
-      const cell = el("span", "cal-day" + (key === TODAY ? " today" : ""));
-      cell.appendChild(el("span", "cal-num", String(day)));
       const mark = marks[key];
+      const isSelected = key === selectedKey;
+      const cell = el("button", "cal-day" + (key === TODAY ? " today" : "") + (isSelected ? " selected" : ""));
+      cell.type = "button";
+      cell.setAttribute("aria-pressed", String(isSelected));
+      cell.setAttribute("aria-label",
+        new Date(calY, calM - 1, day).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) +
+        (mark ? ", has transactions" : ""));
+      cell.appendChild(el("span", "cal-num", String(day)));
       if (mark) {
         cell.appendChild(el("span", "dot " + (mark.exp && mark.inc ? "dot-both" : mark.exp ? "dot-exp" : "dot-inc")));
       }
+      cell.addEventListener("click", function () {
+        selectedKey = key;
+        grid.querySelectorAll(".cal-day").forEach(function (c) {
+          c.classList.remove("selected");
+          c.setAttribute("aria-pressed", "false");
+        });
+        cell.classList.add("selected");
+        cell.setAttribute("aria-pressed", "true");
+        safe(function () { return loadToday(key); });
+      });
       grid.appendChild(cell);
     }
   }
-
   // ---------- 5. budget cards + "Budget Left" card ----------
   async function loadBudgets() {
     const buds = (await get("/api/budgets?month=" + NM + "&year=" + NY)) || [];
