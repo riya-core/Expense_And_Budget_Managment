@@ -1,0 +1,9 @@
+com\expensetracker\service\BudgetServiceTest.class
+com\expensetracker\service\ReportServiceTest.class
+com\expensetracker\controller\AlertControllerTest.class
+com\expensetracker\service\BudgetAlertServiceTest.class
+com\expensetracker\controller\BudgetControllerTest.class
+com\expensetracker\controller\SummaryControllerTest.class
+com\expensetracker\ExpensetrackerApplicationTests.class
+com\expensetracker\service\AnalyticsServiceTest.class
+com\expensetracker\controller\ReportControllerTest.class

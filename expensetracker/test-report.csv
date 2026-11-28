@@ -1,0 +1,13 @@
+﻿"Summary","10/2026"
+"Total income","0.00"
+"Total expense","5550.00"
+"Balance","-5550.00"
+
+"Category","Spent"
+"Food","5550.00"
+
+"Date","Type","Category","Description","Amount"
+"2026-10-05","EXPENSE","Food","Groceries","1500.00"
+"2026-10-12","EXPENSE","Food","Restaurant","1000.00"
+"2026-10-13","EXPENSE","Food","Test budget exceeded","1500.00"
+"2026-10-20","EXPENSE","Food","Food shopping","1550.00"
