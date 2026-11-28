@@ -311,3 +311,10 @@ button { font: inherit; }
 .dialog .form-error { margin: 0 0 12px; padding: 10px 12px; font-size: 0.88rem; color: var(--bad); background: #fbe6ea; border-radius: 10px; }
 .dlg-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
 
+/* Calendar days are buttons: click one to see its transactions */
+button.cal-day { padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+button.cal-day:hover .cal-num { background: var(--field); }
+button.cal-day:focus-visible { outline: 3px solid var(--violet); outline-offset: -2px; border-radius: 10px; }
+.cal-day.today:hover .cal-num { background: var(--ink); }
+.cal-day.selected:not(.today) .cal-num { font-weight: 700; background: #e4e0ff; }
+.cal-day.selected.today .cal-num { box-shadow: 0 0 0 3px #c9c2ff; }
