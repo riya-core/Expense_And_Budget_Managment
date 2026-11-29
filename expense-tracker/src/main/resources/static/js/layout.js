@@ -15,7 +15,13 @@
     window.location.assign("/login");
     return;
   }
-
+  // Back-button fix: a page restored from the browser cache must re-check the login.
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted && !Api.getToken()) {
+      document.body.style.visibility = "hidden";
+      window.location.replace("/login");
+    }
+  });
   function $(id) { return document.getElementById(id); }
 
   // ---- 1. User name + avatar ----
@@ -28,6 +34,7 @@
   // ---- 2. Log out ----
   $("logout-btn").addEventListener("click", function () {
     Api.clearSession();
+    document.body.style.visibility = "hidden"; 
     window.location.assign("/login");
   });
 

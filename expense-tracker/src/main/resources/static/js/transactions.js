@@ -423,6 +423,7 @@
       else await request("POST", "/api/transactions", body);
       dlg.close();
       toast(editing ? "Transaction updated." : "Transaction added.");
+            if (window.Layout) Layout.refreshAlerts();
       await Promise.all([loadList(), loadSummary()]);
     } catch (e) {
       const details = (e.fieldErrors || []).map(function (f) { return f.message; }).join(" ");
@@ -450,6 +451,7 @@
       await request("DELETE", "/api/transactions/" + deleting.id);
       delDlg.close();
       toast("Transaction deleted.");
+            if (window.Layout) Layout.refreshAlerts();
       if ($("tx-body").children.length <= 1 && state.page > 0) state.page -= 1;   // last row on this page was removed
       await Promise.all([loadList(), loadSummary()]);
     } catch (e) {
