@@ -13,7 +13,7 @@
 (function () {
   "use strict";
 
-  const USE_MOCK = true;
+  const USE_MOCK = false;
 
   const MONTHS = ["January", "February", "March", "April", "May", "June",
                   "July", "August", "September", "October", "November", "December"];
@@ -368,6 +368,7 @@
       else await request("POST", "/api/budgets", body);
       dlg.close();
       toast(editing ? "Budget updated." : "Budget added.");
+            if (window.Layout) Layout.refreshAlerts();
       await loadBudgets();
     } catch (e) {
       if (e.status === 409) {
@@ -399,6 +400,7 @@
       await request("DELETE", "/api/budgets/" + deleting.id);
       delDlg.close();
       toast("Budget deleted.");
+            if (window.Layout) Layout.refreshAlerts();
       await loadBudgets();
     } catch (e) {
       delDlg.close();

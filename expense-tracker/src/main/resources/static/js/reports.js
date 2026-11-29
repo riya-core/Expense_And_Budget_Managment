@@ -15,7 +15,7 @@
 (function () {
   "use strict";
 
-  const USE_MOCK = true;
+  const USE_MOCK = false;
 
   const MONTHS = ["January", "February", "March", "April", "May", "June",
                   "July", "August", "September", "October", "November", "December"];

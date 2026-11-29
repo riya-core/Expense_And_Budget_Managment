@@ -14,7 +14,7 @@
 (function () {
   "use strict";
 
-  const USE_MOCK = true;
+  const USE_MOCK = false;
 
   const PALETTE = ["#3f3a9e", "#a78bfa", "#fdba74", "#86e0c4", "#93c5fd", "#f9a8d4", "#fcd34d"];
 
